@@ -532,7 +532,7 @@ textarea.entrada { height: auto; min-height: 84px; padding: 9px 11px; resize: ve
 .marcar { display: inline-flex; align-items: center; gap: 8px; font-size: 14.5px; cursor: pointer; }
 .marcar input { width: 16px; height: 16px; margin: 0; accent-color: var(--laranja); }
 
-.form-grade { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px 14px; }
+.form-grade { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px 18px; }
 .form-grade .s1 { grid-column: span 1; } .form-grade .s2 { grid-column: span 2; } .form-grade .s3 { grid-column: span 3; }
 .form-grade .s4 { grid-column: span 4; } .form-grade .s6 { grid-column: span 6; }
 .form-secao { grid-column: span 6; margin-top: 6px; padding-top: 12px; border-top: 1px solid var(--linha-suave); font-weight: 600; font-size: 14px; }
@@ -592,7 +592,7 @@ table.tabela { width: 100%; border-collapse: collapse; font-size: 14.5px; }
 
 /* formulário em diálogo dentro da janela */
 dialog.formulario {
-  width: min(720px, calc(100vw - 32px));
+  width: min(1100px, calc(100vw - 32px));
   max-height: calc(100vh - 32px);
   padding: 0;
   border: 1px solid var(--linha);
@@ -601,10 +601,10 @@ dialog.formulario {
 }
 dialog.formulario::backdrop { background: rgba(0,0,0,.35); }
 dialog.formulario form { display: flex; flex-direction: column; max-height: calc(100vh - 34px); }
-dialog.formulario header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--linha-suave); }
+dialog.formulario header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 24px; border-bottom: 1px solid var(--linha-suave); }
 dialog.formulario header h2 { font-size: 21px; }
-dialog.formulario .corpo { padding: 16px 18px; overflow: auto; }
-dialog.formulario footer { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 18px; border-top: 1px solid var(--linha-suave); background: #FAFAF9; }
+dialog.formulario .corpo { padding: 20px 24px; overflow: auto; }
+dialog.formulario footer { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 24px; border-top: 1px solid var(--linha-suave); background: #FAFAF9; }
 
 /* requisitos (módulos em desenvolvimento) */
 .requisitos { list-style: none; margin: 0; padding: 0; counter-reset: r; }
