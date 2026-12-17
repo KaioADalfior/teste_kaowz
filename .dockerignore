@@ -1,0 +1,17 @@
+# ERP Kaowz: o que não vai para a imagem Docker
+.git
+.gitignore
+.env
+.env.*
+node_modules
+vendor
+tests
+xampp
+storage/logs/*
+storage/framework/cache/*
+storage/framework/sessions/*
+storage/framework/views/*
+.phpunit.result.cache
+.idea
+.vscode
+*.md
