@@ -74,7 +74,13 @@
             foreach (array_keys($config['campos']) as $campo) { $dados[$campo] = $item->{$campo}; }
           @endphp
           <tr class="{{ $item->ativo ? '' : 'inativo' }}">
-            <td class="cod">@if ($item->codigo){{ $item->codigo }}@else<span class="selo laranja" title="O documento não traz o código usado no SKU">A confirmar</span>@endif</td>
+            <td class="cod">
+              @if ($item->codigo)
+                {{ $item->codigo }}
+              @else
+                <span class="selo laranja" title="Item sem o código usado no SKU">A confirmar</span>
+              @endif
+            </td>
             <td>{{ $item->nome }}</td>
             @if ($slug === 'modelos')
               <td class="suave">{{ $item->linha ?: '—' }}</td>

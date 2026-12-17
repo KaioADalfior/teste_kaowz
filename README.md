@@ -35,7 +35,7 @@ Se o XAMPP estiver em outra pasta, rode `set XAMPP_DIR=D:\xampp` no mesmo termin
 - **Estilo**: `public/css/kaowz.css`.
 - **Pronto na Fase 1**: catálogo (modelos, aços, acabamentos, empunhaduras, bainhas, cores de bainha, caixas) e clientes (pessoa física e marca parceira).
 
-O catálogo inicial (`CatalogoKaowzSeeder`) traz só o que está nos documentos da Kaowz. Itens cujo código de SKU o documento não informa entram sem código e aparecem como "A confirmar". A carga só acontece com o catálogo vazio; o catálogo completo vem da importação da aba CONFIG_APP.
+O catálogo inicial (`CatalogoKaowzSeeder`) traz os itens citados nos documentos da Kaowz. Só PDC, SVK, SW e G10 são códigos reais (do exemplo de SKU); os demais são fictícios, para demonstração, e devem ser trocados na tela do catálogo. Com o catálogo já carregado, o seeder apenas preenche códigos que estejam vazios, sem alterar o que foi editado. Itens sem código aparecem como "A confirmar".
 
 ## Testes
 

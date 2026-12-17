@@ -33,18 +33,29 @@ class CatalogoKaowzSeederTest extends TestCase
         $this->assertSame('Patola 0.10', Modelo::where('nome', 'Standard')->first()->caixaPadrao->nome);
     }
 
-    public function test_so_usa_codigos_que_aparecem_nos_documentos(): void
+    public function test_todo_item_carregado_tem_codigo(): void
     {
         $this->carregar();
 
-        $codigos = collect([Caixa::class, Modelo::class, Aco::class, Acabamento::class])
-            ->flatMap(fn ($m) => $m::whereNotNull('codigo')->pluck('codigo'))
-            ->merge(\App\Models\Empunhadura::whereNotNull('codigo')->pluck('codigo'))
-            ->sort()->values()->all();
+        foreach ([Caixa::class, Modelo::class, Aco::class, Acabamento::class, Bainha::class, \App\Models\Empunhadura::class] as $model) {
+            $this->assertSame(0, $model::whereNull('codigo')->count(), $model);
+        }
+        // Códigos reais do exemplo de SKU PDC-SVK-SW-G10 continuam os mesmos.
+        $this->assertSame('PDC', Modelo::where('nome', 'PDC')->value('codigo'));
+        $this->assertSame('SW', Acabamento::where('nome', 'SW')->value('codigo'));
+        $this->assertSame('P09', Caixa::where('nome', 'Patola 0.09')->value('codigo'));
+    }
 
-        // Únicos códigos citados: o exemplo de SKU PDC-SVK-SW-G10.
-        $this->assertSame(['G10', 'PDC', 'SVK', 'SW'], $codigos);
-        $this->assertSame(2, Caixa::whereNull('codigo')->count());
+    public function test_preenche_codigo_que_ficou_vazio_sem_mexer_no_resto(): void
+    {
+        $this->carregar();
+        Acabamento::where('nome', 'Tactical')->update(['codigo' => null]);
+        Acabamento::where('nome', 'Acetinada')->update(['codigo' => 'ACX']);
+
+        $this->carregar();
+
+        $this->assertSame('TAC', Acabamento::where('nome', 'Tactical')->value('codigo'));
+        $this->assertSame('ACX', Acabamento::where('nome', 'Acetinada')->value('codigo'));
     }
 
     public function test_nao_mexe_em_catalogo_que_ja_tem_itens(): void
@@ -54,6 +65,7 @@ class CatalogoKaowzSeederTest extends TestCase
         $this->carregar();
 
         $this->assertSame(1, Caixa::count());
+        $this->assertSame('P1', Caixa::first()->codigo);
         $this->assertSame(0, Modelo::count());
     }
 
@@ -70,6 +82,7 @@ class CatalogoKaowzSeederTest extends TestCase
     public function test_item_sem_codigo_aparece_como_a_confirmar_e_exige_codigo_ao_salvar(): void
     {
         $this->carregar();
+        Acabamento::where('nome', 'Acetinada')->update(['codigo' => null]);
         $this->actingAs(User::factory()->create());
 
         $this->get(route('catalogo.index', 'acabamentos'))->assertOk()->assertSee('A confirmar');
