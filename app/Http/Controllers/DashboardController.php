@@ -39,6 +39,7 @@ class DashboardController extends Controller
             'catalogo' => $catalogo,
             'clientes' => $clientes,
             'modelosSemCaixa' => Modelo::where('ativo', true)->whereNull('caixa_padrao_id')->count(),
+            'catalogoSemCodigo' => collect(Catalogo::tipos())->sum(fn ($tipo) => $tipo['model']::where('ativo', true)->whereNull('codigo')->count()),
             'usuarios' => User::count(),
             'notificacoesAbertas' => Notificacao::naoLidas()->count(),
             'grupos' => $grupos,

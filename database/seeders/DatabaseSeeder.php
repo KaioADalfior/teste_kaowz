@@ -12,14 +12,14 @@ class DatabaseSeeder extends Seeder
     /**
      * Popula o banco do ambiente local (XAMPP).
      *
-     * Cria o usuário inicial "desenvolvedor" e um catálogo de exemplo
-     * para testes. Os dois só rodam fora de produção.
+     * Cria o usuário inicial "desenvolvedor" (só fora de produção) e o
+     * catálogo inicial da Kaowz tirado dos documentos (só com o catálogo vazio).
      */
     public function run(): void
     {
         $this->call([
             DesenvolvedorSeeder::class,
-            CatalogoExemploSeeder::class,
+            CatalogoKaowzSeeder::class,
         ]);
     }
 }

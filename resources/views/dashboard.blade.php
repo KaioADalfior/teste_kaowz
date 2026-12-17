@@ -81,6 +81,7 @@
     <section class="cartao c3">
       <h2 class="cartao-titulo">Pendências de cadastro</h2>
       <ul class="avisos">
+        <li><span class="ponto {{ $catalogoSemCodigo ? 'atencao' : '' }}"></span>Itens do catálogo sem código<b>{{ $catalogoSemCodigo }}</b></li>
         <li><span class="ponto {{ $modelosSemCaixa ? 'atencao' : '' }}"></span>Modelos sem caixa padrão<b>{{ $modelosSemCaixa }}</b></li>
         <li><span class="ponto {{ $clientes['sem_documento'] ? 'atencao' : '' }}"></span>Clientes sem CPF ou CNPJ<b>{{ $clientes['sem_documento'] }}</b></li>
         <li><span class="ponto {{ $notificacoesAbertas ? 'atencao' : '' }}"></span>Notificações não lidas<b>{{ $notificacoesAbertas }}</b></li>

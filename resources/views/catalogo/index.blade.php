@@ -20,6 +20,13 @@
   </button>
 </div>
 
+@php
+  $semCodigo = $itens->whereNull('codigo')->count();
+@endphp
+@if ($semCodigo > 0)
+  <div class="aviso info">{{ $semCodigo }} {{ $semCodigo === 1 ? 'item está' : 'itens estão' }} sem código: os documentos trazem o nome, mas não o código do SKU. Use "Editar" para preencher.</div>
+@endif
+
 <form class="ferramentas" method="GET">
   <label class="busca">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
@@ -67,7 +74,7 @@
             foreach (array_keys($config['campos']) as $campo) { $dados[$campo] = $item->{$campo}; }
           @endphp
           <tr class="{{ $item->ativo ? '' : 'inativo' }}">
-            <td class="cod">{{ $item->codigo }}</td>
+            <td class="cod">@if ($item->codigo){{ $item->codigo }}@else<span class="selo laranja" title="O documento não traz o código usado no SKU">A confirmar</span>@endif</td>
             <td>{{ $item->nome }}</td>
             @if ($slug === 'modelos')
               <td class="suave">{{ $item->linha ?: '—' }}</td>

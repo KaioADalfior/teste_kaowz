@@ -79,10 +79,14 @@ php artisan migrate --force
 # Se o usuário já existe, a senha dele nunca é alterada aqui.
 php artisan db:seed --class=UsuarioInicialSeeder --force
 
+# Catálogo inicial da Kaowz (valores dos documentos). Só carrega com o
+# catálogo vazio; depois, vale o que for editado na tela.
+php artisan db:seed --class=CatalogoKaowzSeeder --force
+
 # Fora de produção (APP_ENV diferente de "production"), carrega também o
-# usuário desenvolvedor/desenvolvedor e o catálogo de exemplo, para testes.
+# usuário desenvolvedor/desenvolvedor, para testes.
 if [ "${APP_ENV:-production}" != "production" ]; then
-    echo "==> APP_ENV=${APP_ENV}: carregando usuário de teste e catálogo de exemplo."
+    echo "==> APP_ENV=${APP_ENV}: carregando usuário de teste."
     php artisan db:seed --force
 fi
 

@@ -49,7 +49,7 @@ class CatalogoController extends Controller
 
         $item = $config['model']::create($dados);
 
-        return back()->with('sucesso', Str::ucfirst($config['singular'])." {$item->codigo} cadastrado.");
+        return back()->with('sucesso', Str::ucfirst($config['singular'])." {$item->nome} cadastrado.");
     }
 
     public function update(Request $request, string $tipo, int $id): RedirectResponse
@@ -60,7 +60,7 @@ class CatalogoController extends Controller
 
         $item->update($dados);
 
-        return back()->with('sucesso', Str::ucfirst($config['singular'])." {$item->codigo} atualizado.");
+        return back()->with('sucesso', Str::ucfirst($config['singular'])." {$item->nome} atualizado.");
     }
 
     public function alternar(string $tipo, int $id): RedirectResponse
@@ -71,7 +71,7 @@ class CatalogoController extends Controller
 
         $acao = $item->ativo ? 'reativado' : 'inativado';
 
-        return back()->with('sucesso', Str::ucfirst($config['singular'])." {$item->codigo} {$acao}.");
+        return back()->with('sucesso', Str::ucfirst($config['singular'])." {$item->nome} {$acao}.");
     }
 
     private function validar(Request $request, array $config, ?int $ignorarId = null): array

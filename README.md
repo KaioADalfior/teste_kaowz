@@ -25,7 +25,7 @@ Se o XAMPP estiver em outra pasta, rode `set XAMPP_DIR=D:\xampp` no mesmo termin
 | `xampp\instalar.bat` | Primeira instalação. Pode ser rodado de novo sem perder dados. |
 | `xampp\iniciar.bat` | Confere o MySQL, aplica migrations novas e sobe o servidor na porta 8000. |
 | `xampp\testar.bat` | Roda os testes automáticos. Aceita filtros: `xampp\testar.bat --filter=LoginTest`. |
-| `xampp\resetar-banco.bat` | Apaga e recria o banco local, com o usuário inicial e o catálogo de exemplo. Pede confirmação. |
+| `xampp\resetar-banco.bat` | Apaga e recria o banco local, com o usuário inicial e o catálogo inicial da Kaowz. Pede confirmação. |
 | `xampp\remover-papelaria.bat` | Apaga os arquivos que sobraram do sistema da papelaria. Lista tudo e pede confirmação. |
 
 ## Como o sistema está organizado
@@ -35,7 +35,7 @@ Se o XAMPP estiver em outra pasta, rode `set XAMPP_DIR=D:\xampp` no mesmo termin
 - **Estilo**: `public/css/kaowz.css`.
 - **Pronto na Fase 1**: catálogo (modelos, aços, acabamentos, empunhaduras, bainhas, cores de bainha, caixas) e clientes (pessoa física e marca parceira).
 
-O catálogo de exemplo (`CatalogoExemploSeeder`) tem códigos provisórios; o catálogo de verdade vem da importação da aba CONFIG_APP.
+O catálogo inicial (`CatalogoKaowzSeeder`) traz só o que está nos documentos da Kaowz. Itens cujo código de SKU o documento não informa entram sem código e aparecem como "A confirmar". A carga só acontece com o catálogo vazio; o catálogo completo vem da importação da aba CONFIG_APP.
 
 ## Testes
 
@@ -97,7 +97,8 @@ ADMIN_PASSWORD=<senha forte>
 ```
 
 - O administrador só é criado no primeiro deploy; depois, troque a senha em "Meu perfil".
-- Com `APP_ENV` diferente de `production` (ex.: `staging`), o deploy também cria `desenvolvedor` / `desenvolvedor` e o catálogo de exemplo. Use isso só em ambiente de teste.
+- O catálogo inicial da Kaowz é carregado no primeiro deploy (só com o catálogo vazio).
+- Com `APP_ENV` diferente de `production` (ex.: `staging`), o deploy também cria `desenvolvedor` / `desenvolvedor`. Use isso só em ambiente de teste.
 - Crie um volume (Mounts) para `/var/www/html/storage/app/public`, onde ficam os arquivos enviados.
 
 `docker/nginx/docker-compose.yml` sobe app + MySQL + phpMyAdmin fora do EasyPanel, se precisar.
